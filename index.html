@@ -26,8 +26,7 @@ nav a:first-child{background:var(--pink);color:#fff}
 .info small{display:block;font-size:7px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px}
 .info strong{display:block;font-size:clamp(17px,4vw,23px);line-height:1.1;color:#fff}
 .info span{display:block;font-size:7px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#orb-container{width:100%;margin-top:9px;overflow:hidden}
-#orb-container .orbP{width:100%;max-width:100%;}
+.controls{display:flex;align-items:center;gap:9px;padding:10px 4px 0;min-height:70px}
 .stop{width:31px;height:31px;border-radius:50%;background:#061b3e;border:1px solid #1a4a7a;color:#fff;font-size:13px;cursor:pointer;flex-shrink:0}
 .play{width:43px;height:43px;border-radius:50%;background:linear-gradient(135deg,#a23eff,#ee37df);border:0;color:white;font-size:20px;cursor:pointer;flex-shrink:0}
 .status{flex:1;min-width:0;font-size:7px;line-height:1.5;text-align:right;color:#c5d7ee}
@@ -71,81 +70,23 @@ footer{text-align:center;font-size:10px;color:#63738a;padding:0 10px 20px}
 <section class="player">
   <div class="quick-row">
     <div class="actions">
-      <a class="action" href="#orb-container" style="display:block;text-align:center;text-decoration:none">▶ Escuchar aquí</a>
-      <a class="action secondary" href="https://onlineradiobox.com/pe/doblea/" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none">◇ Abrir Online Radio Box</a>
+      <button class="action" id="topPlay" type="button">▶ Escuchar en vivo</button>
+      
     </div>
     <div class="info-grid">
       <div class="info"><small>Hora de Perú</small><strong id="clock">--:--:--</strong><span id="date">Fecha</span></div>
       <div class="info"><small>Temperatura · Pichari</small><strong id="weatherTemp" style="color:#22e6d2">Consultando…</strong><span id="weatherDetails">Actualizando datos del tiempo</span></div>
     </div>
   </div>
-  <div id="orb-container" aria-label="Reproductor de Radio Doble A" style="width:100%;margin-top:9px;">
-<!--OnlineRadioBox Player widget-->
-<div class="orbP" id="orb_player_d9761346955ab2" vlm="0.8">
-<style media="screen">
-    /* General */
-  .orbP{position:relative;box-sizing:border-box;overflow:hidden;font-weight:normal;border:1px solid transparent;user-select:none;text-align:left}.orbP br,.orbP>br{display:none!important;}.orbP p,.orbP>p{margin:0!important;padding:0!important;line-height:normal!important;font-size:inherit!important}.orbPh{display:block;position:absolute;z-index:100;top:50%;margin-top:-12px!important;right:10px;width:21px!important;text-decoration:none!important;cursor:pointer}.orbPh>img{margin:0!important;border:none;height:24px!important;-webkit-filter:drop-shadow(2px 2px 0 rgba(47,99,160,.2));filter:drop-shadow(2px 2px 0 rgba(47,99,160,.2))}.orbPt{text-decoration:none!important}.orbPti{float:left;margin:0 10px 0 0!important;vertical-align:top!important;height:48px!important;width:89px!important;border:none!important;border-radius:2px!important;opacity:1!important}.orbPtn{display:block;margin-right:52px;line-height:24px!important;font-size:17px!important;font-weight:bold!important;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.orbPtt{display:block;margin-right:52px;text-decoration:none!important;line-height:24px!important;font-size:12px!important;opacity:.85;transition:opacity .2s;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.orbPtt:hover{opacity:1}.orbPp,.orbPs{float:left!important;margin:0 10px 0 0!important;padding:0!important;height:48px!important;width:48px!important;line-height:48px!important;border-radius:2px!important;border:none!important;text-align:center!important;cursor:pointer;-webkit-appearance:none;-moz-appearance:none;appearance:none!important;}.orbPp::before,.orbPs::before{display:inline-block;vertical-align:middle;content:'';width:0;height:0;border-style:solid}.orbPp::before{border-width:16px 0 16px 26px}.orbPs::before{border-width:16px}.orbPp:hover,.orbPs:hover{-webkit-transform:scale(1.087);transform:scale(1.087)}.orbPhc{position:relative!important;box-sizing:border-box!important;padding:10px!important;overflow:hidden}
-    /* Playlist */
-  .orbPpl{position:relative;overflow:auto;overflow-x:hidden;overflow-y:auto;margin:0!important;padding:0!important;list-style:none!important}.orbPpli{box-sizing:border-box;margin:0!important;padding:0 10px!important;list-style:none!important;background-image:none;float:none!important;height: auto!important}.orbPpli>a,.orbPpli>span{display:block!important;padding:0!important;margin:0!important;height:auto!important;font-weight:normal!important;text-decoration:none!important;line-height:32px!important;font-size:14px!important;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;transition:color .125s;border:none !important;text-align:left!important;}.orbPpli>a:hover,.orbPpli>span:hover{background:transparent!important}.orbPpli>a>time,.orbPpli>span>time{display:inline-block;font-size:12px!important;width:3em!important}.orbPpli+li{border-style:solid!important;border-width:1px 0 0!important}
-    /* Volume */
-    .orbV{position:absolute;z-index:1!important;width:24px!important;right:48px!important;top:0!important;bottom:0!important;line-height:1!important;overflow:hidden!important;transition:width .3s}.orbV:hover{width:160px!important}.orbVC{position:absolute!important;height:18px!important;left:24px!important;top:50%!important;margin:-9px 0 0 11px!important}.orbVC::after{display:block;content:'';margin-top:4px;width:0;height:0;border-style:solid;border-width:4px 100px 4px 0;opacity:.33}.orbVCs{position:absolute!important;z-index:2!important;top:0!important;width:18px!important;height:18px!important;border-radius:50%!important;cursor:ew-resize!important;box-shadow:0 6px 8px -2px rgba(0,9,18,0.36)}.orbVb{position:absolute!important;width:24px!important;height:24px!important;top:50%!important;left:0!important;margin-top:-12px;white-space:nowrap!important;cursor:pointer;transition:opacity .3s}.orbVb::before{display:inline-block;content:'';vertical-align:middle;width:7px;height:12px}.orbVb::after{display:inline-block;content:'';vertical-align:middle;border-width:12px 12px 12px 0;border-style:solid;height:0;width:0;margin-left:-6px}.orbV:hover .orbVb{opacity:.33!important;cursor:default}.orbVb>._m{display: block!important;width:7px!important;height:18px!important;position:absolute!important;top:50%;margin-top:-9px!important;right:0; overflow: hidden!important;}.orbVb>._m::before{display:block;content:'';position:absolute;right:0;top:50%;width:28px;height:24px;margin-top:-12px;border:1px solid;border-radius:50%}.orbVb>._m::after{display:block;content:'';position:absolute;right:4px;top:50%;width:14px;height:14px;margin-top:-7px;border:1px solid;border-radius:50%}
-    /* Flags*/
-  .orbF{padding:0 0 10px 10px!important;border-top:1px solid;display:-ms-flexbox;display:-webkit-box;display:flex;-ms-flex-flow:row nowrap!important;flex-flow:row nowrap!important}
-  .orbFl{margin:0!important;padding:0!important;list-style:none!important}
-  .orbFli,.orbFh{display:inline-block!important;vertical-align:top!important;line-height:18px!important;white-space:nowrap!important;margin:10px 7px 0 0!important;padding:0 6px 0 0!important;text-indent:0!important;list-style:none!important;font-size:11px!important;text-align:right}
-  .orbFlif{float:left!important;width:27px!important;height:18px!important;margin-right:5px!important}
-  .orbFhi{position:relative!important;display:inline-block!important;vertical-align:baseline!important;width:8px!important;height:9px!important;margin:0 8px 0 5px!important;border-style:solid!important;border-width:2px 1px 0 1px!important;border-radius:5px 5px 0 0!important;opacity:.5}
-  .orbFhi::before,.orbFhi::after{display:block;content:'';position:absolute;bottom:-2px;width:0;height:3px;border-style:solid;border-width:2px;border-radius:3px}
-  .orbFhi::before{left:-4px}.orbFhi::after{right:-4px}
-    /* Multiselect */
-  .orbPm{margin:0!important;padding:0!important;list-style:none!important}
-  .orbPmi{position:relative;margin:0!important;padding:10px!important;list-style:none!important;border:dotted rgba(204,204,204,0.5);border-width:1px 0 0;font-size:12px!important;overflow:hidden;white-space:nowrap;line-height:1!important;cursor:pointer}
-  .orbPmi::before{display:block;content:'';position:absolute;z-index:1;top:50%;right:10px;margin-top:-8px;width:0;height:0;border-style:solid;border-width:8px 0 8px 13px;opacity:.5;filter:alpha(opacity=50);transition:opacity .2s;}
-  .orbPmi:hover::before{opacity:1;filter:alpha(opacity=100)}
-  .orbPmi::after{display:block;content:'';position:absolute;top:0;bottom:0;right:0;width:36px}
-  .orbPmii{display:inline-block;vertical-align:middle;margin-right:10px;width:30px;height:16px;border:none!important;border-radius:2px!important}
-  .orbPmin{display:inline-block;vertical-align:middle;}
-
-    /* Compact General */
-  .cmpct .orbPti{height:24px!important;width:44px!important}
-  .cmpct .orbPtn{line-height:12px!important;font-size:12px!important}
-  .cmpct .orbPtt{line-height:12px!important;font-size:10px!important}
-  .cmpct .orbPp,.cmpct .orbPs{height:24px!important;width:24px!important;line-height:24px!important}
-  .cmpct .orbPp::before{border-width:8px 0 8px 13px !important}
-  .cmpct .orbPs::before{border-width:8px !important}
-    /* Compact w/Playlist */
-  .cmpct .orbPpli>a,.cmpct .orbPpli>span{line-height:24px!important;font-size:12px!important}
-  .cmpct .orbPpli>a>time,.cmpct .orbPpli>span>time{font-size:11px!important}
-
-</style>
-<style media="screen" id="orb_player_d9761346955ab2_settings">.orbP{background-color:#2f63a0 !important;}/*common player background*/.orbP{border-style: solid; border-color:#2f63a0 !important;border-radius:5px;}/*common player container border, radius, width*/.orbPp,.orbPs{background:#0a0a0a !important}/*buttons play/stop bg*/.orbPp::before{border-color:transparent transparent transparent #4ed728 !important} /* play button color */.orbPs::before{border-color:#4ed728 !important} /* stop button color */.orbPtn,.orbPtt,.orbPtt:hover{color:#ffffff !important;}/*station name & track link color*/.orbV{background-color:#2f63a0 !important;box-shadow:0 0 32px 32px #2f63a0 !important}/*volume control color */.orbVC::after,.orbVb::after{border-color:transparent #4ed728 transparent transparent !important}.orbVb::before,.orbVCs{background:#4ed728 !important} /* volume bg color */.orbVb>._m::before,.orbVb>._m::after{border-color:#4ed728 !important}.orbF{background:#ffffff !important;color:#444444 !important;border-color:#2f63a0 !important}/* geo background & text color  */.orbFli,.orbFlif{box-shadow:0 0 1px 0 #444 inset !important}.orbFhi,.orbFhi::before,.orbFhi::after{border-color:#444 !important}</style>
-<div class="orbPhc">
-  <a class="orbPh" href="https://onlineradiobox.com/pe/" title="Radio en Vivo" target="_blank"><img src="//ecdn.onlineradiobox.com/img/wl.svg" alt="Radio en Vivo"></a>
-<audio id="orb_player_d9761346955ab2_p" crossorigin="true" style="width:1px;height:1px;overflow:hidden;position:absolute;"></audio>
-
-  <button class="orbPp" title="En Vivo" country="pe" alias="doblea" stream="1" autoplay="autoplay"></button>
-  <a class="orbPt" href="https://onlineradiobox.com/pe/doblea/" target="_blank">
-    <img class="orbPti" src="//cdn.onlineradiobox.com/img/l/4/120934.v18.png" alt="Radio Doble A">
-    <span class="orbPtn">Radio Doble A</span>
-  </a>
-  <span class="orbPtt" loading="cargando" playing="en directo" error="error de reproduccion" not_supported="this browser can't play it" external="Escuchar ahora (Abrir en un reproductor emergente)" geo_blocked="No disponible en tu país"></span>
-  <div class="orbV"><div class="orbVb"><i class="_m"></i></div><div class="orbVC"><div class="orbVCs" style="left: 80%;"></div></div></div>
-</div>
-
-<div class="orbF" style="display:none"></div>
-<script>
-  var orbp_w = orbp_w || { lang: "es-es" };
-  orbp_w.cmd = orbp_w.cmd || [];
-  orbp_w.apiUrl = "https://onlineradiobox.com";
-  orbp_w.cmd.push(function() {
-    orbp_w.init("orb_player_d9761346955ab2");
-  });
-  var s, t; s = document.createElement('script'); s.type = 'text/javascript';
-s.src = "//ecdn.onlineradiobox.com/js/pwidget2.min.235ca64e.js";
-  t = document.getElementsByTagName('script')[0]; t.parentNode.insertBefore(s, t);
-</script>
-</div>
-<!--OnlineRadioBox Player widget-->
+  <div class="controls">
+    <button class="stop" id="stopBtn" title="Detener" aria-label="Detener" type="button">■</button>
+    <button class="play" id="playBtn" title="Reproducir" aria-label="Reproducir" type="button">▶</button>
+    <div class="status"><div class="volume-row">🔊 <input id="volume" type="range" min="0" max="1" step=".05" value=".8" aria-label="Volumen"></div><span id="message">Pulsa «Escuchar en vivo» para iniciar la transmisión.</span></div>
+  </div>
+  <audio id="radio" preload="none" playsinline></audio>
+  <div id="fallback" style="display:none;margin:8px 0 0;padding:9px;border:1px solid #00cfff;border-radius:8px;font-size:11px;color:#fff">
+    Si el audio directo no funciona, abre la página pública de escucha:
+    <a href="https://radiodoblea909fm.radio12345.com/" target="_blank" rel="noopener noreferrer" style="color:#64eaff">Escuchar en la página de Radio Doble A</a>
   </div>
 </section>
 <section class="content">
@@ -173,71 +114,165 @@ s.src = "//ecdn.onlineradiobox.com/js/pwidget2.min.235ca64e.js";
 <script>
 (function(){
 'use strict';
+var audio=document.getElementById('radio');
+var messageEl=document.getElementById('message');
+var playBtn=document.getElementById('playBtn');
+var topPlay=document.getElementById('topPlay');
+var stopBtn=document.getElementById('stopBtn');
+var volumeEl=document.getElementById('volume');
+var fallback=document.getElementById('fallback');
+var streamUrl='https://uk7freenew.listen2myradio.com/live.mp3?typeportmount=s1_22798_stream_536944422';
+var wantsAudio=false, isPlaying=false, retryTimer=null, retryCount=0, connectBusy=false;
+var attemptId=0, connectionTimer=null;
+var reconnectDelays=[3000,5000,8000,12000,20000];
+
+function say(text){messageEl.textContent=text}
+function buttons(playing){
+ playBtn.textContent=playing?'Ⅱ':'▶';
+ playBtn.setAttribute('aria-label',playing?'Pausar':'Reproducir');
+ topPlay.textContent=playing?'Ⅱ En vivo':'▶ Escuchar en vivo';
+}
+function clearRetry(){if(retryTimer){clearTimeout(retryTimer);retryTimer=null}}
+function clearConnectionTimer(){if(connectionTimer){clearTimeout(connectionTimer);connectionTimer=null}}
+function detachAudio(){
+ try{audio.pause();audio.removeAttribute('src');audio.load()}catch(e){}
+ isPlaying=false;buttons(false);
+}
+function queueRetry(reason, delay){
+ if(!wantsAudio||retryTimer)return;
+ var wait=typeof delay==='number'?delay:reconnectDelays[Math.min(retryCount,reconnectDelays.length-1)];
+ retryCount=Math.min(retryCount+1,reconnectDelays.length-1);
+ say((navigator.onLine?reason:'Sin Internet; esperando que vuelva la conexión.')+' Reintentando en '+Math.ceil(wait/1000)+' s…');
+ retryTimer=setTimeout(function(){retryTimer=null;connectAudio()},wait);
+}
+function connectAudio(){
+ if(!wantsAudio||connectBusy)return;
+ clearRetry();clearConnectionTimer();
+ if(!navigator.onLine){queueRetry('Esperando cobertura.',5000);return}
+ connectBusy=true;
+ var myAttempt=++attemptId;
+ detachAudio();
+ say('Conectando con Radio Doble A…');
+ audio.volume=Number(volumeEl.value);
+ var settled=false;
+ function finish(){
+  if(settled)return false;
+  settled=true;clearConnectionTimer();
+  if(myAttempt===attemptId)connectBusy=false;
+  return true;
+ }
+ connectionTimer=setTimeout(function(){
+  if(myAttempt!==attemptId||settled||!wantsAudio)return;
+  finish();
+  // Se cierra únicamente el intento vencido; el siguiente se programa una sola vez.
+  detachAudio();
+  queueRetry('La conexión está tardando más de lo habitual.');
+ },90000);
+ audio.onplaying=function(){
+  if(myAttempt!==attemptId||!wantsAudio)return;
+  finish();isPlaying=true;retryCount=0;buttons(true);
+  say('Radio Doble A está sonando en vivo.');fallback.style.display='none';
+ };
+ audio.oncanplay=function(){
+  if(myAttempt===attemptId&&wantsAudio&&!isPlaying)say('Señal recibida; iniciando reproducción…');
+ };
+ audio.onerror=function(){
+  if(myAttempt!==attemptId||!wantsAudio||settled)return;
+  finish();detachAudio();fallback.style.display='block';
+  queueRetry('No se recibió la señal.');
+ };
+ audio.onended=function(){
+  if(myAttempt!==attemptId||!wantsAudio)return;
+  if(finish()){detachAudio();queueRetry('La transmisión se interrumpió.',1500)}
+ };
+ audio.src=streamUrl;
+ audio.load();
+ var playPromise;
+ try{playPromise=audio.play()}catch(err){playPromise=Promise.reject(err)}
+ if(playPromise&&playPromise.catch)playPromise.catch(function(err){
+  // Ignora rechazos tardíos de intentos que ya fueron reemplazados o finalizados.
+  if(myAttempt!==attemptId||settled||!wantsAudio)return;
+  finish();
+  if(err&&err.name==='NotAllowedError'){
+   wantsAudio=false;clearRetry();detachAudio();
+   say('Pulsa «Escuchar en vivo» para permitir la reproducción.');return;
+  }
+  // AbortError suele aparecer cuando el navegador cancela una carga anterior.
+  // No se considera un fallo definitivo: se programa un único reintento.
+  detachAudio();queueRetry('El navegador está preparando la conexión.');
+ });
+}
+function start(){
+ wantsAudio=true;retryCount=0;clearRetry();
+ if(connectBusy)return;
+ connectAudio();
+}
+
+// La transmisión solo comienza cuando el usuario pulsa uno de los botones de reproducción.
+function pause(){
+ wantsAudio=false;attemptId++;clearRetry();clearConnectionTimer();connectBusy=false;detachAudio();say('Reproducción pausada.');
+}
+function stop(){
+ wantsAudio=false;attemptId++;clearRetry();clearConnectionTimer();connectBusy=false;detachAudio();say('Reproducción detenida.');
+}
+function toggle(){if(wantsAudio&&isPlaying)pause();else start()}
+playBtn.addEventListener('click',toggle);
+topPlay.addEventListener('click',toggle);
+stopBtn.addEventListener('click',stop);
+volumeEl.addEventListener('input',function(){audio.volume=Number(volumeEl.value)});
+
+window.addEventListener('offline',function(){
+ if(!wantsAudio)return;
+ attemptId++;clearRetry();clearConnectionTimer();connectBusy=false;detachAudio();
+ say('Sin cobertura de Internet. Esperando que vuelva la señal…');
+ queueRetry('Esperando cobertura.',5000);
+});
+window.addEventListener('online',function(){
+ if(!wantsAudio)return;
+ attemptId++;clearRetry();clearConnectionTimer();connectBusy=false;detachAudio();
+ queueRetry('Internet volvió. Reconectando la radio.',1500);
+});
+document.addEventListener('visibilitychange',function(){
+ if(!document.hidden&&wantsAudio&&!isPlaying&&!retryTimer&&!connectBusy){queueRetry('Retomando la conexión.',1500)}
+});
 
 function tick(){
-  var now=new Date();
-  try{
-    document.getElementById('clock').textContent=new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
-    document.getElementById('date').textContent=new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(now);
-  }catch(e){
-    document.getElementById('clock').textContent=now.toLocaleTimeString();
-    document.getElementById('date').textContent=now.toLocaleDateString();
-  }
+ var now=new Date();
+ try{
+  document.getElementById('clock').textContent=new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
+  document.getElementById('date').textContent=new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(now);
+ }catch(e){document.getElementById('clock').textContent=now.toLocaleTimeString();document.getElementById('date').textContent=now.toLocaleDateString()}
 }
-tick();
-setInterval(tick,1000);
+tick();setInterval(tick,1000);
 
 async function updateWeather(){
-  var temp=document.getElementById('weatherTemp');
-  var details=document.getElementById('weatherDetails');
-  try{
-    var res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-12.52&longitude=-73.83&current=temperature_2m,relative_humidity_2m,apparent_temperature&timezone=America%2FLima',{cache:'no-store'});
-    if(!res.ok)throw new Error('weather');
-    var data=await res.json(),c=data&&data.current;
-    if(!c||!Number.isFinite(c.temperature_2m))throw new Error('invalid');
-    temp.textContent=Math.round(c.temperature_2m)+'°C';
-    var parts=[];
-    if(Number.isFinite(c.apparent_temperature))parts.push('Sensación '+Math.round(c.apparent_temperature)+'°C');
-    if(Number.isFinite(c.relative_humidity_2m))parts.push('Humedad '+Math.round(c.relative_humidity_2m)+'%');
-    details.textContent=parts.join(' · ')||'Sin datos adicionales';
-  }catch(e){
-    temp.textContent='No disponible';
-    details.textContent='No se pudieron actualizar los datos';
-  }
+ var temp=document.getElementById('weatherTemp'),details=document.getElementById('weatherDetails');
+ try{
+  var res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-12.52&longitude=-73.83&current=temperature_2m,relative_humidity_2m,apparent_temperature&timezone=America%2FLima',{cache:'no-store'});
+  if(!res.ok)throw new Error('weather');
+  var data=await res.json(),c=data&&data.current;if(!c||!Number.isFinite(c.temperature_2m))throw new Error('invalid');
+  temp.textContent=Math.round(c.temperature_2m)+'°C';
+  var parts=[];if(Number.isFinite(c.apparent_temperature))parts.push('Sensación '+Math.round(c.apparent_temperature)+'°C');
+  if(Number.isFinite(c.relative_humidity_2m))parts.push('Humedad '+Math.round(c.relative_humidity_2m)+'%');
+  details.textContent=parts.join(' · ')||'Sin datos adicionales';
+ }catch(e){temp.textContent='No disponible';details.textContent='No se pudieron actualizar los datos'}
 }
-updateWeather();
-setInterval(updateWeather,600000);
-
-var panel=document.getElementById('contactos');
-var contactLink=document.getElementById('contactLink');
-var homeLink=document.getElementById('homeLink');
+updateWeather();setInterval(updateWeather,600000);
+var panel=document.getElementById('contactos'),contactLink=document.getElementById('contactLink'),homeLink=document.getElementById('homeLink');
 if(panel&&contactLink&&homeLink){
-  contactLink.addEventListener('click',function(e){
-    e.preventDefault();
-    panel.hidden=false;
-    panel.scrollIntoView({behavior:'smooth',block:'start'});
-  });
-  homeLink.addEventListener('click',function(e){
-    e.preventDefault();
-    panel.hidden=true;
-    window.scrollTo({top:0,behavior:'smooth'});
-  });
+ contactLink.addEventListener('click',function(e){e.preventDefault();panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'start'})});
+ homeLink.addEventListener('click',function(e){e.preventDefault();panel.hidden=true;window.scrollTo({top:0,behavior:'smooth'})});
 }
-
 var banners=Array.prototype.slice.call(document.querySelectorAll('#adRotator .ad-banner'));
 var bannerIndex=0;
 banners.forEach(function(b,i){
-  b.style.display='block';
-  b.style.opacity=i===0?'1':'0';
-  b.style.transition='opacity 1s ease';
+ b.style.display='block';b.style.opacity=i===0?'1':'0';b.style.transition='opacity 1s ease';
 });
-if(banners.length>1){
-  setInterval(function(){
-    banners[bannerIndex].style.opacity='0';
-    bannerIndex=(bannerIndex+1)%banners.length;
-    banners[bannerIndex].style.opacity='1';
-  },6000);
-}
+if(banners.length>1)setInterval(function(){
+ banners[bannerIndex].style.opacity='0';
+ bannerIndex=(bannerIndex+1)%banners.length;
+ banners[bannerIndex].style.opacity='1';
+},6000);
 })();
 </script>
 </body>
